@@ -1,0 +1,18 @@
+diff --git a/video/out/vo_mediacodec_embed.c b/video/out/vo_mediacodec_embed.c
+index 985b52660f..910581aa91 100644
+--- a/video/out/vo_mediacodec_embed.c
++++ b/video/out/vo_mediacodec_embed.c
+@@ -37,7 +37,12 @@ static AVBufferRef *create_mediacodec_device_ref(struct vo *vo)
+ 
+     AVHWDeviceContext *ctx = (void *)device_ref->data;
+     AVMediaCodecDeviceContext *hwctx = ctx->hwctx;
+-    mp_assert(vo->opts->WinID != 0 && vo->opts->WinID != -1);
++    if (vo->opts->WinID == 0 || vo->opts->WinID == -1) {
++        // No window/surface available (e.g. running the CLI player without a
++        // JVM-backed window). Refuse instead of aborting.
++        av_buffer_unref(&device_ref);
++        return NULL;
++    }
+     hwctx->surface = (void *)(intptr_t)(vo->opts->WinID);
+ 
+     if (av_hwdevice_ctx_init(device_ref) < 0)

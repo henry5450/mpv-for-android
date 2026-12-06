@@ -1,0 +1,41 @@
+diff --git a/player/main.c b/player/main.c
+index 2fbb19d602..d9e30f7084 100644
+--- a/player/main.c
++++ b/player/main.c
+@@ -452,8 +452,36 @@ int mp_initialize(struct MPContext *mpctx, char **options)
+     return 0;
+ }
+ 
++#ifdef __ANDROID__
++// Standalone Android CLI defaults: configs live outside the (read-only) module
++// so they stay editable, while caches/state/temp go to a writable directory.
++// Existing environment variables take precedence.
++static void android_cli_set_defaults(void)
++{
++    const char *home = getenv("HOME");
++    if (!home || !home[0] || !strcmp(home, "/"))
++        setenv("HOME", "/data/local/tmp/home", 1);
++
++    setenv("MPV_HOME", "/data/local/tmp/home/usr/etc/mpv", 0);
++    setenv("FONTCONFIG_FILE", "/data/local/tmp/home/usr/etc/fonts/fonts.conf", 0);
++
++    // adb shell ships TMPDIR=/data/local/tmp; redirect its default to our dir,
++    // but leave an explicitly chosen TMPDIR alone (e.g. Termux).
++    const char *tmp = getenv("TMPDIR");
++    if (!tmp || !tmp[0] || !strcmp(tmp, "/") || !strcmp(tmp, "/data/local/tmp"))
++        setenv("TMPDIR", "/data/local/tmp/home/tmp", 1);
++
++    setenv("XDG_CACHE_HOME", "/data/local/tmp/home/tmp/cache", 0);
++    setenv("XDG_STATE_HOME", "/data/local/tmp/home/usr/var/state", 0);
++}
++#endif
++
+ int mpv_main(int argc, char *argv[])
+ {
++#ifdef __ANDROID__
++    android_cli_set_defaults();
++#endif
++
+     struct MPContext *mpctx = mp_create();
+     if (!mpctx)
+         return 1;

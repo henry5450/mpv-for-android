@@ -1,0 +1,7 @@
+buildscripts/deps/
+buildscripts/prefix/
+buildscripts/mpv-build/
+buildscripts/host/
+buildscripts/sdk/
+dist/
+*.log
