@@ -1,7 +1,8 @@
 #!/bin/bash
 # Cross-compile environment matching mpv-android buildscripts (arm64, API 29)
 cd "$(dirname "${BASH_SOURCE[0]}")"
-export ANDROID_NDK_ROOT=${ANDROID_NDK_ROOT:-/Application/android-ndk-r29}
+: "${ANDROID_NDK_ROOT:?Please set ANDROID_NDK_ROOT to your Android NDK path}"
+export ANDROID_NDK_ROOT
 export TOOLCHAIN=$ANDROID_NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64
 export PATH="$TOOLCHAIN/bin:$PATH"
 unset CC CXX CPATH LIBRARY_PATH C_INCLUDE_PATH CPLUS_INCLUDE_PATH

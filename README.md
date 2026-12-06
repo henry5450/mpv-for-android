@@ -21,8 +21,8 @@ KernelSU / Magisk 模块。
 ```sh
 adb push mpv /data/local/tmp/mpv
 adb shell chmod 755 /data/local/tmp/mpv
-adb shell /data/local/tmp/mpv /sdcard/Music/FTL.mp3
-adb shell /data/local/tmp/mpv --vo=tct /sdcard/Movies/xxx.mkv
+adb shell /data/local/tmp/mpv /sdcard/Music/music.flac
+adb shell /data/local/tmp/mpv --vo=tct /sdcard/Movies/video.mkv
 ```
 
 ### 配置（首次，一次即可）
@@ -66,16 +66,16 @@ adb shell 默认的 `/data/local/tmp` 时重定向）：
 
 ```sh
 adb push mpv /data/local/tmp/mpv
-adb shell su -c 'cp /data/local/tmp/mpv /data/adb/modules/custom_system_shell/system/bin/mpv
-  chown system:system /data/adb/modules/custom_system_shell/system/bin/mpv
-  chmod 755 /data/adb/modules/custom_system_shell/system/bin/mpv
-  chcon u:object_r:system_file:s0 /data/adb/modules/custom_system_shell/system/bin/mpv'
+adb shell su -c 'cp /data/local/tmp/mpv /data/adb/modules/<module-id>/system/bin/mpv
+  chown system:system /data/adb/modules/<module-id>/system/bin/mpv
+  chmod 755 /data/adb/modules/<module-id>/system/bin/mpv
+  chcon u:object_r:system_file:s0 /data/adb/modules/<module-id>/system/bin/mpv'
 ```
 
 `/system/bin` 是启动时构建的 overlay，运行中新增的模块文件不会立刻出现；**重启**后：
 
 ```sh
-/system/bin/mpv /sdcard/Music/FTL.mp3
+/system/bin/mpv /sdcard/Music/music.flac
 ```
 
 ## 配置说明

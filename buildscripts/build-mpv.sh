@@ -9,7 +9,11 @@ cd "$(dirname "$0")"
 BUILDROOT=$PWD
 ROOT=$(cd .. && pwd)
 PREFIX=$BUILDROOT/prefix/arm64
-NDK=${ANDROID_NDK_ROOT:-/Application/android-ndk-r29}
+NDK=${ANDROID_NDK_ROOT:-}
+if [ -z "$NDK" ]; then
+	echo "Please set ANDROID_NDK_ROOT to your Android NDK path" >&2
+	exit 1
+fi
 MPV_SRC=${MPV_SRC:-$BUILDROOT/deps/mpv}
 
 if [ ! -d "$PREFIX/lib/pkgconfig" ]; then
